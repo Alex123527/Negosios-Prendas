@@ -500,7 +500,29 @@ with tab_whatsapp:
 with tab_registro:
     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
-    
+    categorias_lista = ["Calzados", "Remeras", "Pantalones / Jeans", "Calzas / Leggins", "Buzos / Hoodies", "Camperas", "Shorts", "Accesorios"]
+
+    def detectar_categoria_auto():
+        texto = st.session_state.get("reg_mod", "").lower()
+        if any(p in texto for p in ["zapato", "champi", "tenis", "sandalia", "calzado", "bota", "calce"]):
+            st.session_state["reg_cat"] = "Calzados"
+        elif any(p in texto for p in ["calza", "leggin", "licra", "lycra"]):
+            st.session_state["reg_cat"] = "Calzas / Leggins"
+        elif any(p in texto for p in ["blusa", "remera", "camisa", "top", "musculosa"]):
+            st.session_state["reg_cat"] = "Remeras"
+        elif any(p in texto for p in ["pantalon", "pantalón", "jean", "jogger"]):
+            st.session_state["reg_cat"] = "Pantalones / Jeans"
+        elif any(p in texto for p in ["buzo", "hoodie", "canguro"]):
+            st.session_state["reg_cat"] = "Buzos / Hoodies"
+        elif any(p in texto for p in ["campera", "chaqueta", "abrigo"]):
+            st.session_state["reg_cat"] = "Camperas"
+        elif any(p in texto for p in ["short", "bermuda"]):
+            st.session_state["reg_cat"] = "Shorts"
+
+    def actualizar_precio_auto():
+        costo = st.session_state.get("reg_costo", 0)
+        markup = st.session_state.get("reg_markup", 100)
+        st.session_state["reg_precio_final"] = int(round(costo * (1 + markup / 100), -2))
     with c1:
         fecha_ped = st.date_input("Fecha de Registro", value=datetime.now())
         cliente_ped = st.text_input("Cliente / Contacto", placeholder="Ej: María González (0981xxxxxx)", key="reg_cli")
